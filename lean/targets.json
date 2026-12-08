@@ -9,5 +9,34 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-204230-7B8F-KimberlingMosesConjecture20UniqueSolutionThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every choice of parameters satisfying the assumptions below, does the complementary equation\n$$\na_n=u b_n+v b_{n+k}+c \\qquad (n\\ge 0), \\qquad b_0=1\n$$\nhave exactly one solution $(a,b)$ if and only if\n$$\nc\\ge 2-u-v+k-vk?\n$$",
+          "title": "Kimberling–Moses Conjecture 20 on the unique-solvability threshold for complementary equations",
+          "value": "The conjecture asks whether a single explicit bound on the integer offset characterizes unique solvability when a recurrence uses an advanced index and the two sequences must partition the positive integers."
+        },
+        "zh": {
+          "statement": "对满足下列假设的每一组参数，互补方程\n$$\na_n=u b_n+v b_{n+k}+c \\qquad (n\\ge 0), \\qquad b_0=1\n$$\n恰有一个解 $(a,b)$，是否当且仅当\n$$\nc\\ge 2-u-v+k-vk\\;?\n$$",
+          "title": "Kimberling–Moses 猜想 20（互补方程的唯一解门槛）",
+          "value": "递推式含有超前下标，且两个数列须划分全体正整数。猜想询问能否用一个显式的整数偏移下界刻画解的存在唯一性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling",
+          "Peter J. C. Moses"
+        ],
+        "locator": "Journal of Integer Sequences 24 (2021), Article 21.3.3, §6, printed p. 17, Conjecture 20. Equation (17) and its parameter range are on p. 15.",
+        "path": "README.md",
+        "prior_credit": "Clark Kimberling and Peter J. C. Moses posed Conjecture 20 in 2021. TrureTuring formally refuted the full biconditional by exhibiting a unique solution below the proposed threshold.",
+        "revision": "1febe97180b3dab0fc9019e8c329b9c7a67b7467",
+        "sha256": "6ef90d4cec4855bcfe57fa1b46eddf99612289f53258befc2323bac73113f62e"
+      },
+      "state": "preparing",
+      "target_digest": "812fcad4100c3a7bdb592b733f809b40f6f4287d7c8c87078008258e5be4d0b3"
+    }
+  }
 }
