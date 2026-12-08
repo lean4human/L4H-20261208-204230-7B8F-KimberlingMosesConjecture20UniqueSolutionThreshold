@@ -24,6 +24,30 @@
           "value": "递推式含有超前下标，且两个数列须划分全体正整数。猜想询问能否用一个显式的整数偏移下界刻画解的存在唯一性。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes k = 1, u = v, n = 0, signed negative offsets and equality in the proposed bound. The admissible tuple (u,v,k,c) = (1,1,1,−2) gives a unique solution and a bound of zero.",
+        "correspondence": {
+          "conclusion": "Exactly one ordered pair satisfies the complementary equation if and only if c ≥ 2 − u − v + k − vk, for every admissible parameter tuple.",
+          "correspondence": "The frozen English text, the registered Chinese translation and the Lean proposition preserve the same domains, recurrence, initialization, partition and unique-solvability criterion.",
+          "definitions": "Section 1, printed p. 2, starts both infinite increasing positive-integer sequences at index zero. Their ranges are disjoint and cover all positive integers.",
+          "hypotheses": "Section 6, printed p. 15, specifies integer u, v and c, with 1 ≤ u ≤ v and positive integer shift k. Equation (17) holds for every n ≥ 0 and the seed is b₀ = 1.",
+          "reviewer": "site-review-uC53y7iUNul1_MuRoVgZ7U0MKuHXNXQXRhERsgvaSLg",
+          "scope": "This is the entire numbered Conjecture 20 over its printed parameter range. The deviation extrema around Tables 5 and 6 and the later sentence about mere existence have their own statements.",
+          "source_statement": "Kimberling and Moses, Complementary Equations with Advanced Subscripts, Journal of Integer Sequences 24 (2021), Article 21.3.3, §6 printed p. 17, Conjecture 20."
+        },
+        "dependencies": "The target uses Mathlib.Data.Int.Basic. The independently compiled adapter identifies the full target with KimberlingMosesConjectureTwenty.claim and invokes KimberlingMosesConjectureTwenty.result at TrureTuring commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+        "domains": "The terms of both sequences are positive integers indexed by natural numbers. The offset and coefficients are signed integers. The shift is a positive natural number.",
+        "evidence": {
+          "audit_sha256": "7cb4f0023fb9a7e69de6c7da553ec0ecbc4ae6ebc2c732dff51ea18c94f1995e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fb87bd3306e1a1c281fde1abcd91d011995c932a90dd487bb6ba4713ebcdf950"
+        },
+        "nonvacuity": "For (u,v,k,c) = (1,1,1,−2), the two ranges are the disjoint positive residue classes given by aₙ = 3n+2, b₂ⱼ = 3j+1 and b₂ⱼ₊₁ = 3j+3. The recurrence and uniqueness hold on the entire index domain.",
+        "preparer": "site-publication-1febe97180b3dab0fc9019e8c329b9c7a67b7467",
+        "reviewer": "site-review-uC53y7iUNul1_MuRoVgZ7U0MKuHXNXQXRhERsgvaSLg",
+        "source_sha256": "6ef90d4cec4855bcfe57fa1b46eddf99612289f53258befc2323bac73113f62e",
+        "target_digest": "812fcad4100c3a7bdb592b733f809b40f6f4287d7c8c87078008258e5be4d0b3"
+      },
       "source": {
         "authors": [
           "Clark Kimberling",
@@ -35,7 +59,7 @@
         "revision": "1febe97180b3dab0fc9019e8c329b9c7a67b7467",
         "sha256": "6ef90d4cec4855bcfe57fa1b46eddf99612289f53258befc2323bac73113f62e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "812fcad4100c3a7bdb592b733f809b40f6f4287d7c8c87078008258e5be4d0b3"
     }
   }
