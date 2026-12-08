@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inequalities admit u = v and k = 1. The offset c ranges over all integers.",
+      "clause": "parameter-domain",
+      "conclusion": "The statement applies to every parameter tuple allowed by the printed range.",
+      "definitions": "Natural k with 1 ≤ k represents exactly positive integer shifts. Its cast is used in the integer bound.",
+      "dependencies": "The Lean target uses natural indices and signed integer calculations via Mathlib.Data.Int.Basic.",
+      "hypotheses": "Section 6, printed p. 15, specifies integer u, v and c, with 1 ≤ u ≤ v and positive integer shift k. Equation (17) holds for every n ≥ 0 and the seed is b₀ = 1.",
+      "nonvacuity": "For instance u = v = k = 1 lies in the domain for all signed c, including c = −2.",
+      "quantifiers": "All signed integer triples u, v, c and all natural shifts k are quantified before the domain implications.",
+      "scope_and_credit": "The explicit range is taken from the sentence immediately after equation (17) on printed p. 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least permitted value is 1. Positivity rules out 0 as an entry, while 0 is allowed as an index.",
+      "clause": "complementary-sequences",
+      "conclusion": "Every positive integer occurs in one range, and strict increase gives one occurrence within its sequence.",
+      "definitions": "Section 1, printed p. 2, starts both infinite increasing positive-integer sequences at index zero. Their ranges are disjoint and cover all positive integers.",
+      "dependencies": "The six Lean fields state positivity, strict increase, disjointness and coverage directly for two functions.",
+      "hypotheses": "Both sequences take positive values and increase strictly. Together their ranges partition the positive integers.",
+      "nonvacuity": "For (u,v,k,c) = (1,1,1,−2), the two ranges are the disjoint positive residue classes given by aₙ = 3n+2, b₂ⱼ = 3j+1 and b₂ⱼ₊₁ = 3j+3. The recurrence and uniqueness hold on the entire index domain.",
+      "quantifiers": "Each sequence is defined at every natural index. Disjointness ranges over every pair of indices and coverage over every positive integer.",
+      "scope_and_credit": "Section 1, printed pp. 1–2, supplies the increasing complementary sequence convention used in (17).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0, the equation reads a₀ = u + v bₖ + c. At k = 1, this depends on b₁.",
+      "clause": "seed-and-recurrence",
+      "conclusion": "The equality is aₙ = u bₙ + v bₙ₊ₖ + c throughout the sequences.",
+      "definitions": "The shifted term is b at natural index n+k. Both sequence values are coerced to integers for the arithmetic.",
+      "dependencies": "The equation field uses integer arithmetic with natural values cast to Int, retaining negative c.",
+      "hypotheses": "The seed is b₀ = 1, with positive shift k and both coefficients in the range specified in §6.",
+      "nonvacuity": "For the witness tuple b₀ = 1 and b₁ = 3 yield a₀ = 2, and the recurrence holds at both parities.",
+      "quantifiers": "The recurrence is asserted at every natural n, with the seed separately asserted at n = 0.",
+      "scope_and_credit": "Equation (17) on printed p. 15 and Conjecture 20 on printed p. 17 both specify the initialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes k = 1, u = v, n = 0, signed negative offsets and equality in the proposed bound. The admissible tuple (u,v,k,c) = (1,1,1,−2) gives a unique solution and a bound of zero.",
+      "clause": "unique-solvability-criterion",
+      "conclusion": "Exactly one ordered pair satisfies the complementary equation if and only if c ≥ 2 − u − v + k − vk, for every admissible parameter tuple.",
+      "definitions": "The predicate kimberlingMosesUniqueSolution combines a witness pair of functions and equality of the whole pair with every other solution.",
+      "dependencies": "The target uses Mathlib.Data.Int.Basic. The independently compiled adapter identifies the full target with KimberlingMosesConjectureTwenty.claim and invokes KimberlingMosesConjectureTwenty.result at TrureTuring commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "hypotheses": "Section 6, printed p. 15, specifies integer u, v and c, with 1 ≤ u ≤ v and positive integer shift k. Equation (17) holds for every n ≥ 0 and the seed is b₀ = 1.",
+      "nonvacuity": "For (u,v,k,c) = (1,1,1,−2), the two ranges are the disjoint positive residue classes given by aₙ = 3n+2, b₂ⱼ = 3j+1 and b₂ⱼ₊₁ = 3j+3. The recurrence and uniqueness hold on the entire index domain.",
+      "quantifiers": "For every admissible parameter tuple, there exists an ordered solution p and every solution q equals p on the uniqueness side of the biconditional.",
+      "scope_and_credit": "Clark Kimberling and Peter J. C. Moses posed Conjecture 20 in the 2021 article. TrureTuring supplied the later formal refutation of the complete biconditional.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fb87bd3306e1a1c281fde1abcd91d011995c932a90dd487bb6ba4713ebcdf950",
+  "repository": "lean4human/L4H-20261208-204230-7B8F-KimberlingMosesConjecture20UniqueSolutionThreshold",
+  "reviewer_operation": "site-review-uC53y7iUNul1_MuRoVgZ7U0MKuHXNXQXRhERsgvaSLg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Kimberling and Moses, Complementary Equations with Advanced Subscripts, Journal of Integer Sequences 24 (2021), Article 21.3.3, §6 printed p. 17, Conjecture 20. Its reference to equation (17) is resolved by printed p. 15 and the complementary sequence definition on p. 2. Both translations preserve the full biconditional, all parameters in the printed range, both increasing sequences and their complete partition, b₀ = 1 and the recurrence at every index. The signed offset includes the negative values discussed on pp. 16–17.",
+  "source_digest": "6ef90d4cec4855bcfe57fa1b46eddf99612289f53258befc2323bac73113f62e",
+  "target_id": "proposition"
+}

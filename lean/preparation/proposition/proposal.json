@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The coefficients $u,v$ and the offset $c$ are integers, with $1\\le u\\le v$, and $k$ is an integer with $k\\ge 1$.",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ (u v c : Int) (k : Nat), 1 ≤ u → u ≤ v → 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A solution is an ordered pair of infinite, strictly increasing sequences of positive integers indexed by $n=0,1,2,\\ldots$. Their ranges are disjoint and together contain every positive integer.",
+      "id": "complementary-sequences",
+      "lean_fragment": "  a_positive : ∀ n, 0 < p.1 n\n  b_positive : ∀ n, 0 < p.2 n\n  a_increasing : ∀ ⦃i j : Nat⦄, i < j → p.1 i < p.1 j\n  b_increasing : ∀ ⦃i j : Nat⦄, i < j → p.2 i < p.2 j\n  disjoint : ∀ i j, p.1 i ≠ p.2 j\n  covers : ∀ x, 0 < x → (∃ i, p.1 i = x) ∨ (∃ j, p.2 j = x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_n=u b_n+v b_{n+k}+c \\qquad (n\\ge 0), \\qquad b_0=1",
+      "id": "seed-and-recurrence",
+      "lean_fragment": "  first_b : p.2 0 = 1\n  equation : ∀ n, (p.1 n : Int) = u * (p.2 n : Int) + v * (p.2 (n + k) : Int) + c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "have exactly one solution $(a,b)$ if and only if\n$$\nc\\ge 2-u-v+k-vk?\n$$",
+      "id": "unique-solvability-criterion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (u v c : Int) (k : Nat), 1 ≤ u → u ≤ v → 1 ≤ k →\n    (kimberlingMosesUniqueSolution u v k c ↔ 2 - u - v + (k : Int) - v * (k : Int) ≤ c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1febe97180b3dab0fc9019e8c329b9c7a67b7467",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target captures both directions of the proposed criterion. The verified witness (u,v,k,c) = (1,1,1,−2) has a unique complementary solution below the proposed threshold of zero.",
+      "credit": "Clark Kimberling and Peter J. C. Moses posed Conjecture 20 in the 2021 article. TrureTuring supplied the later formal refutation of the complete biconditional.",
+      "motivation": "The advanced term bₙ₊ₖ couples the recurrence to later entries of the complementary sequence. The conjecture asks whether a single explicit bound on the offset characterizes unique solvability.",
+      "statement": "For every choice of parameters satisfying the assumptions below, does the complementary equation\n$$\na_n=u b_n+v b_{n+k}+c \\qquad (n\\ge 0), \\qquad b_0=1\n$$\nhave exactly one solution $(a,b)$ if and only if\n$$\nc\\ge 2-u-v+k-vk?\n$$",
+      "title": "Kimberling–Moses Conjecture 20 on the unique-solvability threshold for complementary equations"
+    },
+    "zh": {
+      "contribution": "Lean 题面保留门槛判据的正反两个方向。当 u = v = k = 1 且 c = −2 时，方程有唯一互补解，低于原文给出的门槛 0。",
+      "credit": "Clark Kimberling 与 Peter J. C. Moses 于 2021 年在原论文提出猜想 20。TrureTuring 后来形式化否证了完整双条件。",
+      "motivation": "递推式用到互补数列的超前项 bₙ₊ₖ。猜想询问能否用偏移量的一个显式下界刻画解的存在唯一性。",
+      "statement": "对满足下列假设的每一组参数，互补方程\n$$\na_n=u b_n+v b_{n+k}+c \\qquad (n\\ge 0), \\qquad b_0=1\n$$\n恰有一个解 $(a,b)$，是否当且仅当\n$$\nc\\ge 2-u-v+k-vk\\;?\n$$",
+      "title": "Kimberling–Moses 猜想 20（互补方程的唯一解门槛）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-204230-7B8F-KimberlingMosesConjecture20UniqueSolutionThreshold",
+  "review_scope": {
+    "boundary_cases": "The target includes k = 1, u = v, n = 0, signed negative offsets and equality in the proposed bound. The admissible tuple (u,v,k,c) = (1,1,1,−2) gives a unique solution and a bound of zero.",
+    "correspondence": {
+      "conclusion": "Exactly one ordered pair satisfies the complementary equation if and only if c ≥ 2 − u − v + k − vk, for every admissible parameter tuple.",
+      "correspondence": "The frozen English text, the registered Chinese translation and the Lean proposition preserve the same domains, recurrence, initialization, partition and unique-solvability criterion.",
+      "definitions": "Section 1, printed p. 2, starts both infinite increasing positive-integer sequences at index zero. Their ranges are disjoint and cover all positive integers.",
+      "hypotheses": "Section 6, printed p. 15, specifies integer u, v and c, with 1 ≤ u ≤ v and positive integer shift k. Equation (17) holds for every n ≥ 0 and the seed is b₀ = 1.",
+      "reviewer": "site-review-uC53y7iUNul1_MuRoVgZ7U0MKuHXNXQXRhERsgvaSLg",
+      "scope": "This is the entire numbered Conjecture 20 over its printed parameter range. The deviation extrema around Tables 5 and 6 and the later sentence about mere existence have their own statements.",
+      "source_statement": "Kimberling and Moses, Complementary Equations with Advanced Subscripts, Journal of Integer Sequences 24 (2021), Article 21.3.3, §6 printed p. 17, Conjecture 20."
+    },
+    "dependencies": "The target uses Mathlib.Data.Int.Basic. The independently compiled adapter identifies the full target with KimberlingMosesConjectureTwenty.claim and invokes KimberlingMosesConjectureTwenty.result at TrureTuring commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+    "domains": "The terms of both sequences are positive integers indexed by natural numbers. The offset and coefficients are signed integers. The shift is a positive natural number.",
+    "nonvacuity": "For (u,v,k,c) = (1,1,1,−2), the two ranges are the disjoint positive residue classes given by aₙ = 3n+2, b₂ⱼ = 3j+1 and b₂ⱼ₊₁ = 3j+3. The recurrence and uniqueness hold on the entire index domain.",
+    "preparer": "site-publication-1febe97180b3dab0fc9019e8c329b9c7a67b7467",
+    "reviewer": "site-review-uC53y7iUNul1_MuRoVgZ7U0MKuHXNXQXRhERsgvaSLg",
+    "source_sha256": "6ef90d4cec4855bcfe57fa1b46eddf99612289f53258befc2323bac73113f62e",
+    "target_digest": "812fcad4100c3a7bdb592b733f809b40f6f4287d7c8c87078008258e5be4d0b3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling",
+      "Peter J. C. Moses"
+    ],
+    "locator": "Journal of Integer Sequences 24 (2021), Article 21.3.3, §6, printed p. 17, Conjecture 20. Equation (17) and its parameter range are on p. 15.",
+    "path": "README.md",
+    "prior_credit": "Clark Kimberling and Peter J. C. Moses posed Conjecture 20 in 2021. TrureTuring formally refuted the full biconditional by exhibiting a unique solution below the proposed threshold.",
+    "revision": "1febe97180b3dab0fc9019e8c329b9c7a67b7467",
+    "sha256": "6ef90d4cec4855bcfe57fa1b46eddf99612289f53258befc2323bac73113f62e"
+  },
+  "source_digest": "6ef90d4cec4855bcfe57fa1b46eddf99612289f53258befc2323bac73113f62e",
+  "sources": {
+    "README.md": {
+      "sha256": "6ef90d4cec4855bcfe57fa1b46eddf99612289f53258befc2323bac73113f62e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Int.Basic\n\n/-- A solution of (17) in Kimberling and Moses, with sequences indexed from zero. -/\nstructure KimberlingMosesComplementarySolution\n    (u v : Int) (k : Nat) (c : Int) (p : (Nat → Nat) × (Nat → Nat)) : Prop where\n  a_positive : ∀ n, 0 < p.1 n\n  b_positive : ∀ n, 0 < p.2 n\n  a_increasing : ∀ ⦃i j : Nat⦄, i < j → p.1 i < p.1 j\n  b_increasing : ∀ ⦃i j : Nat⦄, i < j → p.2 i < p.2 j\n  disjoint : ∀ i j, p.1 i ≠ p.2 j\n  covers : ∀ x, 0 < x → (∃ i, p.1 i = x) ∨ (∃ j, p.2 j = x)\n  first_b : p.2 0 = 1\n  equation : ∀ n, (p.1 n : Int) = u * (p.2 n : Int) + v * (p.2 (n + k) : Int) + c\n\n/-- Exactly one ordered pair of sequences satisfies the complementary equation. -/\ndef kimberlingMosesUniqueSolution (u v : Int) (k : Nat) (c : Int) : Prop :=\n  ∃ p, KimberlingMosesComplementarySolution u v k c p ∧\n    ∀ q, KimberlingMosesComplementarySolution u v k c q → q = p\n\n/-- Kimberling and Moses, Conjecture 20, printed p. 17, with parameters from (17). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (u v c : Int) (k : Nat), 1 ≤ u → u ≤ v → 1 ≤ k →\n    (kimberlingMosesUniqueSolution u v k c ↔ 2 - u - v + (k : Int) - v * (k : Int) ≤ c)\n",
+    "state": "preparing",
+    "target_digest": "812fcad4100c3a7bdb592b733f809b40f6f4287d7c8c87078008258e5be4d0b3"
+  },
+  "target_id": "proposition"
+}
